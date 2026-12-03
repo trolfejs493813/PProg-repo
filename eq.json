@@ -1,0 +1,32 @@
+{
+    "miecz": {
+        "waga": 100,
+        "ilosc": 1,
+        "cena": 10,
+        "wartosc": 100
+    },
+    "mikstura": {
+        "waga": 10,
+        "ilosc": 10,
+        "cena": 10,
+        "wartosc": 100
+    },
+    "zloto": {
+        "waga": 1,
+        "ilosc": 50,
+        "cena": 1,
+        "wartosc": 50
+    },
+    "aa": {
+        "waga": 1,
+        "ilosc": 10,
+        "cena": 2,
+        "wartosc": 10
+    },
+    "10": {
+        "waga": 1,
+        "ilosc": 11,
+        "cena": 1,
+        "wartosc": 11
+    }
+}

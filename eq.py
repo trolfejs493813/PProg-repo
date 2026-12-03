@@ -1,3 +1,7 @@
+# Zapisywanie w pandas
+import json
+
+
 def waga_calowita(ekwipunek):
     return sum(item["waga"] * item["ilosc"] for item in ekwipunek.values())
 
@@ -8,20 +12,18 @@ def aktualizuj_wartosci(ekwipunek):
 
     for item in ekwipunek.values():
         item["wartosc"] = item["waga"] * item["ilosc"]
+        
 
 
-
-def opcja1(ekwipunek, waga_maksymalna):
+def opcja1(ekwipunek, waga_max):
 
 
     for item in ekwipunek:
         print(f"{item}: {ekwipunek[item]['ilosc']}, {ekwipunek[item]['wartosc']}")
-    
-
-    print(f"Calkowita waga: {waga_calowita(ekwipunek)}/{waga_maksymalna}")
+    print(f"Calkowita waga: {waga_calowita(ekwipunek)}/{waga_max}")
 
 
-def opcja2(ekwipunek, waga_maksymalna):
+def opcja2(ekwipunek, waga_max):
     typ = input("Dodaj/kup: ").lower()
 
     if typ not in ["dodaj", "kup"]:
@@ -51,11 +53,10 @@ def opcja2(ekwipunek, waga_maksymalna):
             cena = int(input(f"Wprowadź cenę {item}: "))
             ekwipunek[item] = {"waga": waga, "ilosc": b, "cena": cena}
 
-        if waga_calowita(ekwipunek) > waga_maksymalna:
+        if waga_calowita(ekwipunek) > waga_max:
             print("Przekroczono maksymalna wage")
             ekwipunek[item]["ilosc"] -= b
-        
-        aktualizuj_wartosci(ekwipunek)
+        aktualizuj_wartosci(ekwipunek)            
 
 
 
@@ -86,55 +87,81 @@ def opcja4(ekwipunek):
     else:
         print("Blad - brak w ekwipunku")
 
-
-
-def menu():
-    waga_maksymalna = 1000
-    ekwipunek = {
-                "miecz": {
-                    "waga": 100,
-                    "ilosc": 1,
-                    "cena": 10
-                    },
-                "mikstura": {
-                    "waga": 10,
-                    "ilosc": 10,
-                    "cena": 10
-                    },
-                "zloto": {
-                    "waga": 1,
-                    "ilosc": 50,
-                    "cena": 1
-                    }}
-
-    aktualizuj_wartosci(ekwipunek)
-
+def opcje(ekwipunek, waga_max):
     print("1 - Wyswietl ekwipunek")
     print("2 - Dodaj/kup przedmiot")
     print("3 - Zużyj przedmiot")
     print("4 - Sprawdź informacje o przedmiocie")
     print("5 - Wyjdź")
-
+    print(60*"-")
     while True:
         m = int(input("Jaka opcja (1-5): "))
         if m == 1:
-            opcja1(ekwipunek, waga_maksymalna)
-            
+            opcja1(ekwipunek, waga_max=waga_max)
+                
         elif m == 2:
-            opcja2(ekwipunek, waga_maksymalna)
-
+            opcja2(ekwipunek, waga_max=waga_max)
         elif m == 3:
             opcja3(ekwipunek)
-
+    
         elif m == 4:
             opcja4(ekwipunek)
-
+    
         elif m == 5:
             print("koniec")
+            print(60*"-")
+            print("Zapisuje gre...")
+            saving(ekwipunek)
             break
         else:
             print("Nie ma takiej wartosci")
             continue
+def saving(ekwipunek):
+    with open("eq.json", "w", encoding="utf-8") as plik:
+        json.dump(ekwipunek, plik, indent=4)
+        
 
+
+def saved_game(ekwipunek, waga_max):
+    with open("eq.json", "r", encoding="utf-8") as save:
+        ekwipunek = json.load(save)
+    for item in ekwipunek:
+        print(f"{item}: {ekwipunek[item]['ilosc']}, {ekwipunek[item]['wartosc']}")
+    print(f"Calkowita waga: {waga_calowita(ekwipunek)}/{waga_max}")
+
+    return ekwipunek
+
+def menu():
+    waga_max = 1000
+    ekwipunek = {
+                    "miecz": {
+                        "waga": 100,
+                        "ilosc": 1,
+                        "cena": 10
+                        },
+                    "mikstura": {
+                        "waga": 10,
+                        "ilosc": 10,
+                        "cena": 10
+                        },
+                    "zloto": {
+                        "waga": 1,
+                        "ilosc": 50,
+                        "cena": 1
+                        }}
+
+    aktualizuj_wartosci(ekwipunek)
+    a = int(input("1 - kontynuuj, 2 - nowa gra: "))
+    if a!= 1 and a!=2:
+        print("poza skala")
+    elif a ==1:
+        ekwipunek= saved_game(ekwipunek, waga_max=waga_max)
+    elif a==2:
+        ekwipunek=ekwipunek
+        print("Nowa gra")
+
+    print(60*"-")
+
+    opcje(waga_max=waga_max, ekwipunek=ekwipunek)
 
 menu()
